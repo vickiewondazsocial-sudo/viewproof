@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #111827;
+    background-color: #fafaf9;
+  }
+
+  body.menu-open {
+    overflow: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Page-load staggered entrance (70ms cadence, compositor-only) ── */
+@keyframes vp-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes vp-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.vp-hero-bg {
+  animation: vp-fade-in 1.15s var(--ease) both;
+}
+
+.vp-rise {
+  animation: vp-rise 0.9s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* ── Tactile button & micro-interaction lifts ── */
+.vp-btn-lift {
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.vp-btn-lift:hover {
+  transform: translateY(-1px);
+}
+
+.vp-btn-lift:active {
+  transform: translateY(0);
+}
+
+/* ── Asymmetric 2-bar morphing hamburger toggle ── */
+.vp-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vp-toggle-box {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 14px;
+}
+
+.vp-toggle .bar {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.8px;
+  border-radius: 2px;
+  background: #141414;
+  transition: transform 0.55s var(--ease), width 0.45s var(--ease);
+}
+
+.vp-toggle .bar--top {
+  top: 0;
+}
+
+.vp-toggle .bar--bot {
+  bottom: 0;
+  width: 70%;
+}
+
+.vp-toggle:hover .bar--bot {
+  width: 100%;
+}
+
+.vp-toggle[aria-expanded="true"] .bar--top {
+  transform: translateY(6.1px) rotate(45deg);
+}
+
+.vp-toggle[aria-expanded="true"] .bar--bot {
+  width: 100%;
+  transform: translateY(-6.1px) rotate(-45deg);
+}
+
+/* ── Full-screen opaque mobile menu panel & masked rising links ── */
+.vp-mobile-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 88px 24px 44px;
+  background: #fafbf9;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease), visibility 0s linear 0.45s;
+}
+
+.vp-mobile-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease), visibility 0s linear 0s;
+}
+
+.vp-mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  max-width: 340px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-mobile-links li {
+  overflow: hidden;
+}
+
+.vp-mobile-links a,
+.vp-mobile-links button {
+  display: block;
+  width: 100%;
+  padding: 9px 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 7vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #111827;
+  opacity: 0;
+  transform: translateY(115%);
+  transition: opacity 0.5s var(--ease), transform 0.7s var(--ease);
+}
+
+.vp-mobile-panel.is-open .vp-mobile-links a,
+.vp-mobile-panel.is-open .vp-mobile-links button {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.vp-mobile-panel.is-open .vp-mobile-links a:hover,
+.vp-mobile-panel.is-open .vp-mobile-links button:hover {
+  opacity: 0.55;
+}
+
+/* Open-only stagger (slow in, fast collapse on close) */
+.vp-mobile-panel.is-open .vp-mobile-links li:nth-child(1) > * {
+  transition-delay: 0.12s;
+}
+.vp-mobile-panel.is-open .vp-mobile-links li:nth-child(2) > * {
+  transition-delay: 0.18s;
+}
+.vp-mobile-panel.is-open .vp-mobile-links li:nth-child(3) > * {
+  transition-delay: 0.24s;
+}
+.vp-mobile-panel.is-open .vp-mobile-links li:nth-child(4) > * {
+  transition-delay: 0.30s;
+}
+.vp-mobile-panel.is-open .vp-mobile-links li:nth-child(5) > * {
+  transition-delay: 0.36s;
+}
+.vp-mobile-panel.is-open .vp-mobile-links li:nth-child(6) > * {
+  transition-delay: 0.42s;
+}
+
+.vp-mobile-cta {
+  width: 100%;
+  max-width: 340px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s var(--ease), transform 0.6s var(--ease), background-color 0.18s ease;
+}
+
+.vp-mobile-panel.is-open .vp-mobile-cta {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.44s;
+}
+
+@media (min-width: 768px) {
+  .vp-mobile-panel {
+    display: none !important;
+  }
+}
+
+/* ── Reduced motion compliance ── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .vp-hero-bg,
+  .vp-rise {
+    animation: none !important;
+  }
+  .vp-mobile-panel,
+  .vp-mobile-links a,
+  .vp-mobile-links button,
+  .vp-mobile-cta,
+  .vp-toggle .bar,
+  .vp-btn-lift {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .vp-mobile-panel,
+  .vp-mobile-links a,
+  .vp-mobile-links button,
+  .vp-mobile-cta,
+  .vp-btn-lift:hover {
+    transform: none !important;
+  }
+}

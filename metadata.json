@@ -1,0 +1,6 @@
+{
+  "name": "ViewProof",
+  "description": "Fresh Abuja property viewing cards, named hosts, free WhatsApp booking, and timestamped attendance records.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
